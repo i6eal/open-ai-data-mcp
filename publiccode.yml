@@ -1,0 +1,98 @@
+publiccodeYmlVersion: '0.4'
+name: i6eal Open AI Data MCP Server
+url: https://github.com/i6eal/open-ai-data-mcp
+landingURL: https://i6eal.de/en/tools/data/
+softwareVersion: '1.0.1'
+releaseDate: '2026-11-27'
+logo: https://i6eal.de/icon.svg
+platforms:
+  - web
+  - linux
+  - mac
+  - windows
+categories:
+  - data-analytics
+  - procurement
+  - regulations-and-directives
+  - knowledge-management
+developmentStatus: stable
+softwareType: standalone/backend
+intendedAudience:
+  scope:
+    - local-authorities
+    - research
+    - science-and-technology
+    - justice
+description:
+  en:
+    genericName: Open AI Data MCP Server
+    shortDescription: >-
+      Stateless, read-only MCP server over 16 German and EU public-sector open
+      AI datasets (procurement, budgets, DSA, enforcement, case law).
+    longDescription: >-
+      i6eal Open AI Data MCP Server provides a zero-authentication, read-only
+      Model Context Protocol (MCP) interface over 16 catalogued datasets
+      documenting artificial intelligence in Germany and the European Union,
+      including public AI procurement (TED/OCDS), federal AI budget lines,
+      MaKI-reported public AI systems, EU DSA platform automation filings, AI
+      enforcement actions, federal court decisions, and clinical trial and
+      medical device evidence.
+
+      It runs as a hosted Streamable HTTP endpoint (https://i6eal.de/mcp) or
+      locally via stdio with zero runtime dependencies. Every response returns
+      bounded paginated records with source citations, data state, and explicit
+      epistemic boundaries. Exact official identifiers are used exclusively; no
+      synthetic compliance scores or completeness claims are generated.
+    documentation: https://github.com/i6eal/open-ai-data-mcp#readme
+    apiDocumentation: https://i6eal.de/openapi.json
+    features:
+      - Zero-auth Streamable HTTP endpoint and local stdio mode
+      - 10 read-only MCP tools with bounded pagination and source attribution
+      - Live DCAT-AP JSON-LD catalogue and dataset methodology inspection
+      - Exact-identifier search across TED, OCDS, ECLI, EUCT, and budget IDs
+      - Zero runtime dependencies (pure ESM Node.js 20+)
+  de:
+    genericName: Offener KI-Daten-MCP-Server
+    shortDescription: >-
+      Zustandsloser Read-only-MCP-Server für 16 offene KI-Datensätze aus
+      Deutschland und der EU (Vergabe, Haushalt, DSA, Durchsetzung).
+    longDescription: >-
+      Der i6eal Open AI Data MCP Server bietet eine zustandslose,
+      authentifizierungsfreie Read-only-Schnittstelle nach dem Model Context
+      Protocol (MCP) für 16 katalogisierte Datensätze zu Künstlicher Intelligenz
+      in Deutschland und der Europäischen Union – darunter öffentliche
+      KI-Vergaben (TED/OCDS), Bundeshaushalts-Titel, gemeldete
+      Verwaltungssysteme (MaKI), EU-DSA-Begründungen, Aufsichts- und
+      Durchsetzungsmaßnahmen sowie Bundesgerichtsentscheidungen.
+
+      Der Server läuft als gehosteter Streamable-HTTP-Endpunkt
+      (https://i6eal.de/mcp) oder lokal per stdio ohne externe
+      Laufzeitabhängigkeiten. Jede Antwort liefert paginierte Datensätze mit
+      Quellenangaben, Datenstand und klaren Aussagengrenzen – strikt auf Basis
+      exakter amtlicher Kennungen und ohne synthetische Bewertungen.
+    documentation: https://i6eal.de/tools/daten/
+    apiDocumentation: https://i6eal.de/openapi.json
+    features:
+      - Authentifizierungsfreier Streamable-HTTP-Endpunkt und lokaler stdio-Modus
+      - 10 Read-only-MCP-Tools mit Paginierung und Quellenangaben
+      - Zugriff auf den DCAT-AP-JSON-LD-Katalog und Methodik-Dokumente
+      - Suche nach exakten amtlichen Kennungen (TED, OCDS, ECLI, EUCT, Haushalt)
+      - Keine externen Laufzeitabhängigkeiten (reines ESM, Node.js 20+)
+legal:
+  license: MIT
+  mainCopyrightOwner: i6eal (Ideal Syka)
+maintenance:
+  type: internal
+  contacts:
+    - name: Ideal Syka
+      email: ai@i6eal.de
+      affiliation: i6eal
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - de
+dependsOn:
+  open:
+    - name: Node.js
+      versionMin: '20'

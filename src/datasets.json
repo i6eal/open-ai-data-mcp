@@ -1,0 +1,1496 @@
+[
+  {
+    "id": "procurement-chronicle",
+    "toolKey": "kivergabe",
+    "name": {
+      "de": "KI-Auftragschronik Deutschland & EU",
+      "en": "German & EU AI Procurement Chronicle"
+    },
+    "description": {
+      "de": "Amtliche Vergabesignale als dauerhafte Verfahrensketten – getrennt nach exakt verknüpften Verfahren und isolierten Bekanntmachungen.",
+      "en": "Official procurement signals as durable procedure chains, separating exactly linked procedures from isolated notices."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-19",
+    "recordsPath": "summaries",
+    "landingUrl": "https://i6eal.de/ki-vergabe/",
+    "indexPath": "/data/ki-auftragschronik/index.json",
+    "methodologyPath": "/data/ki-auftragschronik/methodology.json",
+    "atomPath": "/data/ki-auftragschronik/atom.xml",
+    "rights": {
+      "sourceStatus": "source-specific",
+      "usageInfo": {
+        "de": "Vergabedaten bleiben an die Nachnutzungsbedingungen der jeweiligen amtlichen Quelle gebunden.",
+        "en": "Procurement records remain subject to the reuse terms of each official source."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung auf Basis des Datenservice Öffentlicher Einkauf und TED.",
+        "en": "i6eal compilation based on the German Public Procurement Data Service and TED."
+      }
+    },
+    "sources": [
+      {
+        "name": "Datenservice Öffentlicher Einkauf · OCDS",
+        "url": "https://www.oeffentlichevergabe.de/api/notice-exports",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "TED Search API · eForms",
+        "url": "https://api.ted.europa.eu/v3/notices/search",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-auftragschronik/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-auftragschronik/events.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Ereignisse",
+          "en": "Events"
+        }
+      },
+      {
+        "path": "/data/ki-auftragschronik/atom.xml",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-auftragschronik/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "procurement-observed-changes",
+    "toolKey": "kivergabe",
+    "name": {
+      "de": "KI-Auftragsänderungen",
+      "en": "Observed AI Procurement Changes"
+    },
+    "description": {
+      "de": "Revisionsspur für neu erschienene und materiell geänderte Verfahrensdossiers; reine Abrufzeitpunkte erzeugen kein Ereignis.",
+      "en": "Revision trail for newly published and materially changed procedure dossiers; retrieval timestamps alone never create an event."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-19",
+    "recordsPath": "changes",
+    "landingUrl": "https://i6eal.de/ki-vergabe/?view=changes",
+    "indexPath": "/data/ki-auftragsaenderungen/index.json",
+    "methodologyPath": "/data/ki-auftragsaenderungen/methodology.json",
+    "atomPath": "/data/ki-auftragsaenderungen/atom.xml",
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Die i6eal-Revisionsmetadaten sind eigene Zusammenstellung; enthaltene Vergabefakten behalten ihre ursprünglichen Quellenbedingungen.",
+        "en": "The i6eal revision metadata is an original compilation; included procurement facts retain their original source terms."
+      },
+      "creditText": {
+        "de": "i6eal-Revisionsspur der KI-Auftragschronik.",
+        "en": "i6eal revision trail for the AI Procurement Chronicle."
+      }
+    },
+    "sources": [
+      {
+        "name": "KI-Auftragschronik · öffentlicher Index",
+        "url": "https://i6eal.de/data/ki-auftragschronik/index.json",
+        "rightsStatus": "mixed"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-auftragsaenderungen/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Änderungsindex",
+          "en": "Change index"
+        }
+      },
+      {
+        "path": "/data/ki-auftragsaenderungen/archive.json",
+        "format": "application/json",
+        "label": {
+          "de": "Revisionsarchiv",
+          "en": "Revision archive"
+        }
+      },
+      {
+        "path": "/data/ki-auftragsaenderungen/changes.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Änderungen",
+          "en": "Changes"
+        }
+      },
+      {
+        "path": "/data/ki-auftragsaenderungen/atom.xml",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-auftragsaenderungen/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "federal-ai-budget-monitor",
+    "toolKey": "kihaushaltsmonitor",
+    "name": {
+      "de": "KI-Haushaltsmonitor Bund",
+      "en": "German Federal AI Budget Monitor"
+    },
+    "description": {
+      "de": "Maschinenlesbare Bundeshaushaltstitel mit explizitem KI-Bezug, getrennten Soll-, Nachtrags- und Ist-Spuren und amtlichen Revisionen.",
+      "en": "Machine-readable federal budget titles with explicit AI references, keeping appropriations, supplements, actuals and official revisions separate."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-20",
+    "recordsPath": "titles",
+    "landingUrl": "https://i6eal.de/tools/ki-haushaltsmonitor/",
+    "indexPath": "/data/ki-haushaltsmonitor/index.json",
+    "methodologyPath": "/data/ki-haushaltsmonitor/methodology.json",
+    "atomPath": null,
+    "rights": {
+      "sourceStatus": "source-specific",
+      "usageInfo": {
+        "de": "Die maschinenlesbaren Haushaltsdokumente unterliegen den Hinweisen und Bedingungen des Bundeshaushaltsportals.",
+        "en": "The machine-readable budget documents remain subject to the notices and terms of the federal budget portal."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung auf Basis amtlicher Bundeshaushaltsdaten.",
+        "en": "i6eal compilation based on official German federal budget data."
+      }
+    },
+    "sources": [
+      {
+        "name": "Bundeshaushalt · maschinenlesbare Haushaltsdokumente",
+        "url": "https://www.bundeshaushalt.de/",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-haushaltsmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtbestand",
+          "en": "Full dataset"
+        }
+      },
+      {
+        "path": "/data/ki-haushaltsmonitor/titles.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Haushaltstitel",
+          "en": "Budget titles"
+        }
+      },
+      {
+        "path": "/data/ki-haushaltsmonitor/series.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Zeitreihen",
+          "en": "Time series"
+        }
+      },
+      {
+        "path": "/data/ki-haushaltsmonitor/revisions.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Revisionen",
+          "en": "Revisions"
+        }
+      },
+      {
+        "path": "/data/ki-haushaltsmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "public-ai-system-evidence-pass",
+    "toolKey": "kisystempass",
+    "name": {
+      "de": "KI-Systempass",
+      "en": "Public AI System Evidence Pass"
+    },
+    "description": {
+      "de": "Prüfbare Systemprofile und ausschließlich quellenbelegte Verknüpfungen zu Repositories und technischen Beständen.",
+      "en": "Inspectable system profiles and source-evidenced links to repositories and technical inventories only."
+    },
+    "state": "derived",
+    "cadence": "daily",
+    "observedSince": "2026-07-18",
+    "recordsPath": "systems",
+    "landingUrl": "https://i6eal.de/tools/ki-systempass/",
+    "indexPath": "/data/ki-systempass/index.json",
+    "methodologyPath": "/data/ki-systempass/methodology.json",
+    "atomPath": "/data/ki-systempass/atom.xml",
+    "rights": {
+      "sourceStatus": "not-verified",
+      "usageInfo": {
+        "de": "Die Weiterverwendungsbedingungen des MaKI-Ausgangsbestands sind nicht verifiziert. Prüf deshalb vor einer Nachnutzung die Originalquelle; CC BY gilt nicht pauschal für diese Systemdaten.",
+        "en": "The redistribution terms of the underlying MaKI dataset have not been verified. Check the original source before reuse; CC BY does not automatically apply to these system records."
+      },
+      "creditText": {
+        "de": "i6eal-Evidenzpass aus MaKI-, openCode- und Abhängigkeitsdaten.",
+        "en": "i6eal evidence pass assembled from MaKI, openCode and dependency data."
+      }
+    },
+    "sources": [
+      {
+        "name": "MaKI · öffentlicher Systembestand",
+        "url": "https://maki.kimarktplatz.bund.de/a/bmi-makimo-app?kiosk",
+        "rightsStatus": "not-verified"
+      },
+      {
+        "name": "openCode · öffentliche Repositories",
+        "url": "https://gitlab.opencode.de/explore/projects",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "KI-Abhängigkeitsatlas · öffentlicher Index",
+        "url": "https://i6eal.de/tools/ki-abhaengigkeitsatlas/",
+        "rightsStatus": "mixed"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-systempass/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtbestand",
+          "en": "Full dataset"
+        }
+      },
+      {
+        "path": "/data/ki-systempass/systems.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Systeme",
+          "en": "Systems"
+        }
+      },
+      {
+        "path": "/data/ki-systempass/links.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Verknüpfungen",
+          "en": "Links"
+        }
+      },
+      {
+        "path": "/data/ki-systempass/atom.xml",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Revisionsfeed",
+          "en": "Revision feed"
+        }
+      },
+      {
+        "path": "/data/ki-systempass/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "german-ai-evidence-network",
+    "toolKey": "kievidenznetz",
+    "name": {
+      "de": "KI-Evidenznetz Deutschland",
+      "en": "German AI Evidence Network"
+    },
+    "description": {
+      "de": "Quellenbelegte Kanten zwischen Akteuren, Projekten, Outputs, Systemen, Repositories, Paketen, Vergaben und Haushaltstiteln.",
+      "en": "Source-evidenced edges between actors, projects, outputs, systems, repositories, packages, procurements and budget titles."
+    },
+    "state": "derived",
+    "cadence": "daily",
+    "observedSince": "2026-07-20",
+    "recordsPath": "entities",
+    "landingUrl": "https://i6eal.de/tools/ki-evidenznetz/",
+    "indexPath": "/data/ki-evidenznetz/index.json",
+    "methodologyPath": "/data/ki-evidenznetz/methodology.json",
+    "atomPath": null,
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Das Netz kombiniert mehrere Datensätze mit unterschiedlichen oder noch ungeklärten Quellenrechten. Für jede Kante bleiben die referenzierten Quellbedingungen maßgeblich.",
+        "en": "The network combines datasets with different or, in some cases, unverified source rights. The referenced source terms remain decisive for every edge."
+      },
+      "creditText": {
+        "de": "i6eal-Evidenznetz aus separat ausgewiesenen öffentlichen Teilbeständen.",
+        "en": "i6eal evidence network assembled from separately identified public datasets."
+      }
+    },
+    "sources": [
+      {
+        "name": "KI-Akteursregister",
+        "url": "https://i6eal.de/tools/ki-akteure/",
+        "rightsStatus": "mixed"
+      },
+      {
+        "name": "KI-Wirkungskette",
+        "url": "https://i6eal.de/tools/ki-wirkungskette/",
+        "rightsStatus": "mixed"
+      },
+      {
+        "name": "KI-Systempass",
+        "url": "https://i6eal.de/data/ki-systempass/index.json",
+        "rightsStatus": "not-verified"
+      },
+      {
+        "name": "KI-Code-Radar",
+        "url": "https://i6eal.de/tools/ki-code-radar/",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "KI-Abhängigkeitsatlas",
+        "url": "https://i6eal.de/tools/ki-abhaengigkeitsatlas/",
+        "rightsStatus": "mixed"
+      },
+      {
+        "name": "KI-Auftragschronik",
+        "url": "https://i6eal.de/data/ki-auftragschronik/index.json",
+        "rightsStatus": "mixed"
+      },
+      {
+        "name": "KI-Haushaltsmonitor",
+        "url": "https://i6eal.de/data/ki-haushaltsmonitor/index.json",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-evidenznetz/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-evidenznetz/entities.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Entitäten",
+          "en": "Entities"
+        }
+      },
+      {
+        "path": "/data/ki-evidenznetz/edges.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Evidenzkanten",
+          "en": "Evidence edges"
+        }
+      },
+      {
+        "path": "/data/ki-evidenznetz/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "federal-ai-case-law-observatory",
+    "toolKey": "kirechtsprechungsmonitor",
+    "name": {
+      "de": "KI-Rechtsprechungsmonitor Deutschland",
+      "en": "German AI Case-Law Monitor"
+    },
+    "description": {
+      "de": "Beobachteter amtlicher Bundeskorpus mit Entscheidungen, exakten Textfundstellen und materieller Änderungschronik.",
+      "en": "Observed official federal corpus with decisions, exact passages and a material-change chronicle."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-20",
+    "recordsPath": "decisions",
+    "landingUrl": "https://i6eal.de/tools/ki-rechtsprechungsmonitor/",
+    "indexPath": "/data/ki-rechtsprechungsmonitor/index.json",
+    "methodologyPath": "/data/ki-rechtsprechungsmonitor/methodology.json",
+    "atomPath": "/data/ki-rechtsprechungsmonitor/atom.xml",
+    "rights": {
+      "sourceStatus": "source-specific",
+      "usageInfo": {
+        "de": "Entscheidungstexte und Metadaten bleiben an die Nutzungsbedingungen des amtlichen Vorschaukorpus gebunden; die Abdeckung ist unvollständig.",
+        "en": "Decision texts and metadata remain subject to the official preview corpus terms; coverage is incomplete."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung auf Basis der Rechtsinformationen des Bundes in der API-Testphase.",
+        "en": "i6eal compilation based on the Federal Legal Information API preview."
+      }
+    },
+    "sources": [
+      {
+        "name": "Rechtsinformationen des Bundes · API-Testphase",
+        "url": "https://testphase.rechtsinformationen.bund.de/",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "Rechtsinformationen des Bundes · API-Dokumentation",
+        "url": "https://docs.rechtsinformationen.bund.de/",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-rechtsprechungsmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-rechtsprechungsmonitor/decisions.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Entscheidungen",
+          "en": "Decisions"
+        }
+      },
+      {
+        "path": "/data/ki-rechtsprechungsmonitor/passages.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Textfundstellen",
+          "en": "Passages"
+        }
+      },
+      {
+        "path": "/data/ki-rechtsprechungsmonitor/atom.xml",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-rechtsprechungsmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ai-supervision-monitor",
+    "toolKey": "kiaufsichtsmonitor",
+    "name": {
+      "de": "KI-Aufsichtsmonitor Deutschland & EU",
+      "en": "German & EU AI Supervision Monitor"
+    },
+    "description": {
+      "de": "Amtlich belegte Zuständigkeiten, Rechtsinstrumente und Beobachtungen – ohne Compliance- oder Wirksamkeitsscore.",
+      "en": "Officially evidenced responsibilities, legal instruments and observations, without a compliance or effectiveness score."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-21",
+    "recordsPath": "authorities",
+    "landingUrl": "https://i6eal.de/tools/ki-aufsichtsmonitor/",
+    "indexPath": "/data/ki-aufsichtsmonitor/index.json",
+    "methodologyPath": "/data/ki-aufsichtsmonitor/methodology.json",
+    "atomPath": null,
+    "rights": {
+      "sourceStatus": "source-specific",
+      "usageInfo": {
+        "de": "Rechtsakte, Behördenangaben und amtliche Veröffentlichungen behalten ihre jeweiligen Quellenbedingungen.",
+        "en": "Legal instruments, authority records and official publications retain their respective source terms."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung amtlich belegter Aufsichts- und Governance-Signale.",
+        "en": "i6eal compilation of officially evidenced supervision and governance signals."
+      }
+    },
+    "sources": [
+      {
+        "name": "European Commission · AI Act",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "European Commission · AI Office",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/european-ai-office",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "European AI Board",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "Bundesnetzagentur",
+        "url": "https://www.bundesnetzagentur.de/",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "Deutscher Bundestag",
+        "url": "https://www.bundestag.de/",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-aufsichtsmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-aufsichtsmonitor/authorities.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Behörden",
+          "en": "Authorities"
+        }
+      },
+      {
+        "path": "/data/ki-aufsichtsmonitor/instruments.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Instrumente",
+          "en": "Instruments"
+        }
+      },
+      {
+        "path": "/data/ki-aufsichtsmonitor/relationships.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Beziehungen",
+          "en": "Relationships"
+        }
+      },
+      {
+        "path": "/data/ki-aufsichtsmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ai-standardisation-monitor",
+    "toolKey": "kinormungsmonitor",
+    "name": {
+      "de": "KI-Normungsmonitor Deutschland & EU",
+      "en": "German & EU AI Standardisation Monitor"
+    },
+    "description": {
+      "de": "Normungsauftrag, Arbeitsprojekte, Lebenszyklusereignisse und EU-Fundstellen als getrennte, prüfbare Evidenzspuren.",
+      "en": "Standardisation request, work items, lifecycle events and EU references as separate inspectable evidence lanes."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-21",
+    "recordsPath": "workItems",
+    "landingUrl": "https://i6eal.de/tools/ki-normungsmonitor/",
+    "indexPath": "/data/ki-normungsmonitor/index.json",
+    "methodologyPath": "/data/ki-normungsmonitor/methodology.json",
+    "atomPath": "/data/ki-normungsmonitor/feed.atom",
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Veröffentlicht werden nur Metadaten und Evidenzverweise, keine Normtexte. CEN-CENELEC-, DIN- und EU-Inhalte behalten ihre jeweiligen Rechte und Bedingungen.",
+        "en": "Only metadata and evidence references are published, not standards text. CEN-CENELEC, DIN and EU content retain their respective rights and terms."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung aus EU-Normungsauftrag, CEN-CENELEC-Arbeitsprogramm, EU-Fundstellen und DIN-Spiegeln.",
+        "en": "i6eal compilation based on the EU standardisation request, CEN-CENELEC work programme, EU references and DIN mirrors."
+      }
+    },
+    "sources": [
+      {
+        "name": "European Commission · Normungsauftrag M/613",
+        "url": "https://ec.europa.eu/growth/tools-databases/enorm/mandate/613_en",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "CEN-CENELEC JTC 21 · Arbeitsprogramm",
+        "url": "https://standards.cencenelec.eu/ords/f?p=205:22:::::FSP_ORG_ID,FSP_LANG_ID:2916257,25",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "AI Act Service Desk · Artikel 40",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-40",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "EU-Verzeichnis harmonisierter Normen",
+        "url": "https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards_en",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "DIN · Normentwürfe zum AI Act",
+        "url": "https://www.din.de/de/norm-entwuerfe-zum-ai-act-einsehen-und-kommentieren-1249202",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-normungsmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-normungsmonitor/work-items.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Arbeitsprojekte",
+          "en": "Work items"
+        }
+      },
+      {
+        "path": "/data/ki-normungsmonitor/events.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Chronik",
+          "en": "Chronicle"
+        }
+      },
+      {
+        "path": "/data/ki-normungsmonitor/feed.atom",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-normungsmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "eu-ai-transparency-evidence-monitor",
+    "toolKey": "kitransparenznachweis",
+    "name": {
+      "de": "KI-Transparenznachweis-Monitor EU",
+      "en": "EU AI Transparency Evidence Monitor"
+    },
+    "description": {
+      "de": "Anbieter- und Dokumentnachweise für Artikel 50 und 53; Sichtbarkeit und Prüffortschritt bleiben ausdrücklich von Konformität getrennt.",
+      "en": "Provider and document evidence for Articles 50 and 53; visibility and review progress remain explicitly separate from conformity."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-22",
+    "recordsPath": "providers",
+    "landingUrl": "https://i6eal.de/tools/ki-transparenznachweis/",
+    "indexPath": "/data/ki-transparenznachweis-monitor/index.json",
+    "methodologyPath": "/data/ki-transparenznachweis-monitor/methodology.json",
+    "atomPath": "/data/ki-transparenznachweis-monitor/feed.atom",
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Amtliche Registerangaben und Anbieterunterlagen behalten ihre jeweiligen Rechte. i6eal veröffentlicht nur Metadaten, Prüfstati und Links, keine archivierten Dokumentkörper.",
+        "en": "Official register entries and provider documents retain their respective rights. i6eal publishes only metadata, review states and links, not archived document bodies."
+      },
+      "creditText": {
+        "de": "i6eal-Evidenzmonitor aus AI-Office-Registern und verlinkten Anbieterquellen.",
+        "en": "i6eal evidence monitor based on AI Office registers and linked provider sources."
+      }
+    },
+    "sources": [
+      {
+        "name": "European Commission · GPAI-Code-Unterzeichner",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "European Commission · Artikel-50-Transparenzcode",
+        "url": "https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "AI Act Service Desk · Artikel 50",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "AI Act Service Desk · Artikel 53",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "Quellen- und Prüfmanifest",
+        "url": "https://i6eal.de/data/ki-transparenznachweis-monitor/methodology.json",
+        "rightsStatus": "mixed"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-transparenznachweis-monitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-transparenznachweis-monitor/providers.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Anbieter",
+          "en": "Providers"
+        }
+      },
+      {
+        "path": "/data/ki-transparenznachweis-monitor/evidence.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Nachweise",
+          "en": "Evidence"
+        }
+      },
+      {
+        "path": "/data/ki-transparenznachweis-monitor/feed.atom",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-transparenznachweis-monitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "german-eu-ai-adoption-atlas",
+    "toolKey": "kinutzungsatlas",
+    "name": {
+      "de": "KI-Nutzungsatlas Deutschland & EU",
+      "en": "German & EU AI Adoption Atlas"
+    },
+    "description": {
+      "de": "Amtliche Eurostat-Beobachtungen zur KI-Nutzung von Unternehmen und Personen; Grundgesamtheiten bleiben getrennt.",
+      "en": "Official Eurostat observations of AI adoption by enterprises and individuals; statistical universes remain separate."
+    },
+    "state": "active",
+    "cadence": "weekly",
+    "observedSince": "2026-07-22",
+    "recordsPath": "observations",
+    "landingUrl": "https://i6eal.de/tools/ki-nutzungsatlas/",
+    "indexPath": "/data/ki-nutzungsatlas/index.json",
+    "methodologyPath": "/data/ki-nutzungsatlas/methodology.json",
+    "atomPath": "/data/ki-nutzungsatlas/feed.atom",
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Für Eurostat-Daten gilt der verlinkte Eurostat-Urheberrechtshinweis; ergänzende Destatis-Daten behalten deren Quellenbedingungen.",
+        "en": "Eurostat data is governed by the linked Eurostat copyright notice; supplementary Destatis data retains its source terms."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung aus Eurostat-Datensätzen und ergänzender Destatis-Validierung.",
+        "en": "i6eal compilation based on Eurostat datasets with supplementary Destatis validation."
+      }
+    },
+    "sources": [
+      {
+        "name": "Eurostat · isoc_eb_ai · DOI 10.2908/ISOC_EB_AI",
+        "url": "https://doi.org/10.2908/ISOC_EB_AI",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://ec.europa.eu/eurostat/about-us/policies/copyright"
+      },
+      {
+        "name": "Eurostat · isoc_eb_ain2 · DOI 10.2908/ISOC_EB_AIN2",
+        "url": "https://doi.org/10.2908/ISOC_EB_AIN2",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://ec.europa.eu/eurostat/about-us/policies/copyright"
+      },
+      {
+        "name": "Eurostat · isoc_ai_iaiu · DOI 10.2908/ISOC_AI_IAIU",
+        "url": "https://doi.org/10.2908/ISOC_AI_IAIU",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://ec.europa.eu/eurostat/about-us/policies/copyright"
+      },
+      {
+        "name": "Destatis · KI-Technologien nach Beschäftigtengrößenklasse",
+        "url": "https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/IKT-in-Unternehmen-IKT-Branche/Tabellen/ikti-unternehmen-kuenstliche-intelligenz.html",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-nutzungsatlas/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-nutzungsatlas/countries.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Ländervergleich",
+          "en": "Country comparison"
+        }
+      },
+      {
+        "path": "/data/ki-nutzungsatlas/observations.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Beobachtungen",
+          "en": "Observations"
+        }
+      },
+      {
+        "path": "/data/ki-nutzungsatlas/revisions.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Revisionen",
+          "en": "Revisions"
+        }
+      },
+      {
+        "path": "/data/ki-nutzungsatlas/feed.atom",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-nutzungsatlas/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "parliamentary-ai-accountability-monitor",
+    "toolKey": "kirechenschaftsmonitor",
+    "name": {
+      "de": "KI-Rechenschaftsmonitor",
+      "en": "AI Parliamentary Accountability Monitor"
+    },
+    "description": {
+      "de": "Parlamentarische Fragen, Antworten und exakt zugeordnete Vorgänge aus dem Dokumentations- und Informationssystem des Bundestages.",
+      "en": "Parliamentary questions, answers and exactly linked proceedings from the Bundestag documentation system."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-13",
+    "recordsPath": "questions",
+    "landingUrl": "https://i6eal.de/tools/ki-rechenschaftsmonitor/",
+    "indexPath": "/data/ki-rechenschaftsmonitor/index.json",
+    "methodologyPath": "/data/ki-rechenschaftsmonitor/methodology.json",
+    "atomPath": "/data/ki-rechenschaftsmonitor/atom.xml",
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Parlamentsdokumente und DIP-Metadaten behalten die Bedingungen des Deutschen Bundestages; verknüpfte Systemdaten können ungeklärte Weiterverwendungsbedingungen haben.",
+        "en": "Parliamentary documents and DIP metadata retain the German Bundestag terms; linked system records may have unverified redistribution terms."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung aus der DIP API und exakt verknüpften Systempass-Daten.",
+        "en": "i6eal compilation based on the DIP API and exactly linked Systempass data."
+      }
+    },
+    "sources": [
+      {
+        "name": "Deutscher Bundestag · DIP API",
+        "url": "https://dip.bundestag.de/%C3%BCber-dip/hilfe/api",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "KI-Systempass · öffentlicher Index",
+        "url": "https://i6eal.de/data/ki-systempass/index.json",
+        "rightsStatus": "not-verified"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-rechenschaftsmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-rechenschaftsmonitor/questions.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Fragen",
+          "en": "Questions"
+        }
+      },
+      {
+        "path": "/data/ki-rechenschaftsmonitor/answers.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Antworten",
+          "en": "Answers"
+        }
+      },
+      {
+        "path": "/data/ki-rechenschaftsmonitor/atom.xml",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-rechenschaftsmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "german-state-ai-evidence-layers",
+    "toolKey": "kilaenderlagebild",
+    "name": {
+      "de": "KI-Länder-Lagebild",
+      "en": "German State AI Evidence Layers"
+    },
+    "description": {
+      "de": "Bundesland-Dossiers aus drei getrennten Evidenzschichten: Infrastruktur, öffentliche Systeme und Vergabesignale.",
+      "en": "State dossiers assembled from three separate evidence layers: infrastructure, public systems and procurement signals."
+    },
+    "state": "derived",
+    "cadence": "daily",
+    "observedSince": "2026-07-19",
+    "recordsPath": "states",
+    "landingUrl": "https://i6eal.de/tools/ki-laender-lagebild/",
+    "indexPath": "/data/ki-laender-lagebild/index.json",
+    "methodologyPath": "/data/ki-laender-lagebild/methodology.json",
+    "atomPath": null,
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Die drei Evidenzschichten haben eigene Rechte: Breitbanddaten weisen DL-DE/BY-2.0 aus, Vergabequellen eigene Bedingungen und die MaKI-Weiterverwendung ist nicht verifiziert.",
+        "en": "The three evidence layers have separate rights: broadband data identifies DL-DE/BY-2.0, procurement sources have their own terms, and MaKI redistribution has not been verified."
+      },
+      "creditText": {
+        "de": "i6eal-Länderdossiers aus BNetzA-, MaKI- und amtlichen Vergabedaten.",
+        "en": "i6eal state dossiers assembled from BNetzA, MaKI and official procurement data."
+      }
+    },
+    "sources": [
+      {
+        "name": "Bundesnetzagentur · Gigabit-Grundbuch",
+        "url": "https://gigabitgrundbuch.bund.de/GIGA/DE/Downloads_Suche/start.html",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://www.govdata.de/dl-de/by-2-0"
+      },
+      {
+        "name": "MaKI · öffentlicher Systembestand",
+        "url": "https://maki.kimarktplatz.bund.de/a/bmi-makimo-app?kiosk",
+        "rightsStatus": "not-verified"
+      },
+      {
+        "name": "Datenservice Öffentlicher Einkauf · OCDS",
+        "url": "https://www.oeffentlichevergabe.de/api/notice-exports",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "TED Search API · eForms",
+        "url": "https://api.ted.europa.eu/v3/notices/search",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "KI-Systempass · öffentlicher Index",
+        "url": "https://i6eal.de/data/ki-systempass/index.json",
+        "rightsStatus": "not-verified"
+      },
+      {
+        "name": "KI-Auftragschronik · öffentlicher Index",
+        "url": "https://i6eal.de/data/ki-auftragschronik/index.json",
+        "rightsStatus": "mixed"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-laender-lagebild/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-laender-lagebild/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      },
+      {
+        "path": "/data/ki-laender-lagebild/schema.json",
+        "format": "application/json",
+        "label": {
+          "de": "Datenschema",
+          "en": "Data schema"
+        }
+      }
+    ]
+  },
+  {
+    "id": "eu-platform-automation-monitor",
+    "toolKey": "plattformautomationsmonitor",
+    "name": {
+      "de": "Plattformautomationsmonitor EU",
+      "en": "EU Platform Automation Monitor"
+    },
+    "description": {
+      "de": "Monatliche DSA-Statements zu automatisierter Erkennung, Entscheidungsautomatisierung und gemeldeten Maßnahmen je Plattform; Automatisierung wird nicht als KI umgedeutet.",
+      "en": "Monthly DSA statements on automated detection, decision automation and reported restrictions by platform; automation is not relabelled as AI."
+    },
+    "state": "active",
+    "cadence": "monthlyDailyFreshness",
+    "observedSince": "2026-07-22",
+    "recordsPath": "platforms",
+    "landingUrl": "https://i6eal.de/tools/plattformautomationsmonitor/",
+    "indexPath": "/data/plattformautomationsmonitor/index.json",
+    "methodologyPath": "/data/plattformautomationsmonitor/methodology.json",
+    "atomPath": "/data/plattformautomationsmonitor/feed.atom",
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Die DSA-Transparenzdatenbank steht unter CC BY 4.0. Die i6eal-Auswertung nennt die Europäische Kommission als Quelle und dokumentiert jede Umformung.",
+        "en": "The DSA Transparency Database is licensed under CC BY 4.0. The i6eal compilation attributes the European Commission and documents each transformation."
+      },
+      "creditText": {
+        "de": "i6eal-Auswertung der monatlichen aggregated-simple-Daten der DSA-Transparenzdatenbank der Europäischen Kommission.",
+        "en": "i6eal analysis of the European Commission DSA Transparency Database monthly aggregated-simple data."
+      }
+    },
+    "sources": [
+      {
+        "name": "European Commission · DSA Transparency Database",
+        "url": "https://transparency.dsa.ec.europa.eu/",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://transparency.dsa.ec.europa.eu/page/data-license?lang=en"
+      },
+      {
+        "name": "European Commission · dsa-tdb aggregate documentation",
+        "url": "https://dsa.pages.code.europa.eu/transparency-database/dsa-tdb/data_sources.html",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/plattformautomationsmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/plattformautomationsmonitor/platforms.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Plattformen",
+          "en": "Platforms"
+        }
+      },
+      {
+        "path": "/data/plattformautomationsmonitor/flows.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Automationsflüsse",
+          "en": "Automation flows"
+        }
+      },
+      {
+        "path": "/data/plattformautomationsmonitor/timeline.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Monatsreihe",
+          "en": "Monthly timeline"
+        }
+      },
+      {
+        "path": "/data/plattformautomationsmonitor/revisions.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Revisionen",
+          "en": "Revisions"
+        }
+      },
+      {
+        "path": "/data/plattformautomationsmonitor/feed.atom",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/plattformautomationsmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "eu-ai-medical-device-lifecycle-monitor",
+    "toolKey": "kimedizinproduktmonitor",
+    "name": {
+      "de": "KI-Medizinprodukt-Lebenszyklusmonitor EU",
+      "en": "EU AI Medical-Device Lifecycle Monitor"
+    },
+    "description": {
+      "de": "Exakte KI-Textbelege aus dem öffentlichen EUDAMED-Softwarebestand mit Hersteller-, Risiko-, Versions- und Registermerkmalen; Software allein gilt nicht als KI-Beleg.",
+      "en": "Exact AI text evidence from the public EUDAMED software corpus with manufacturer, risk, version and registry attributes; software alone is never treated as AI evidence."
+    },
+    "state": "baseline",
+    "cadence": "twoHours",
+    "observedSince": "2026-07-23",
+    "recordsPath": "devices",
+    "landingUrl": "https://i6eal.de/tools/ki-medizinproduktmonitor/",
+    "indexPath": "/data/ki-medizinproduktmonitor/index.json",
+    "methodologyPath": "/data/ki-medizinproduktmonitor/methodology.json",
+    "atomPath": null,
+    "rights": {
+      "sourceStatus": "source-specific",
+      "usageInfo": {
+        "de": "Öffentliche EUDAMED-Daten der Europäischen Kommission, von i6eal transformiert. Maßgeblich sind der Rechtliche Hinweis der Kommission und die Bedingungen der Quell-API; eine pauschale datensatzspezifische CC-Lizenz wird nicht behauptet.",
+        "en": "European Commission EUDAMED public data, transformed by i6eal. The Commission legal notice and source API terms govern reuse; no unqualified dataset-specific CC licence is asserted."
+      },
+      "creditText": {
+        "de": "i6eal-Auswertung der EUDAMED Public API der Europäischen Kommission mit offengelegten Textbeleg- und Beobachtungsregeln.",
+        "en": "i6eal analysis of the European Commission EUDAMED Public API with disclosed text-evidence and observation rules."
+      }
+    },
+    "sources": [
+      {
+        "name": "European Commission · EUDAMED Public API",
+        "url": "https://developer.datalake.sante.service.ec.europa.eu/apis",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://commission.europa.eu/legal-notice_en"
+      },
+      {
+        "name": "European Commission · EUDAMED overview",
+        "url": "https://health.ec.europa.eu/medical-devices-eudamed/overview_en",
+        "rightsStatus": "source-specific",
+        "rightsUrl": "https://commission.europa.eu/legal-notice_en"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-medizinproduktmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-medizinproduktmonitor/devices.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Geräte",
+          "en": "Devices"
+        }
+      },
+      {
+        "path": "/data/ki-medizinproduktmonitor/evidence.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Textbelege",
+          "en": "Text evidence"
+        }
+      },
+      {
+        "path": "/data/ki-medizinproduktmonitor/events.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Lebenszyklusereignisse",
+          "en": "Lifecycle events"
+        }
+      },
+      {
+        "path": "/data/ki-medizinproduktmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "germany-eu-ai-enforcement-monitor",
+    "toolKey": "kidurchsetzungsmonitor",
+    "name": {
+      "de": "KI-Durchsetzungsmonitor Deutschland & EU",
+      "en": "AI Enforcement Monitor Germany & EU"
+    },
+    "description": {
+      "de": "Amtlich veröffentlichte KI-bezogene Untersuchungen, Anordnungen, Bußgelder und Rechtsbehelfe mit getrennten Verfahrensstufen und exaktem Technologiebeleg.",
+      "en": "Officially published AI-related investigations, orders, fines and remedies with separate procedural stages and exact technology evidence."
+    },
+    "state": "active",
+    "cadence": "daily",
+    "observedSince": "2026-07-23",
+    "recordsPath": "actions",
+    "landingUrl": "https://i6eal.de/tools/ki-durchsetzungsmonitor/",
+    "indexPath": "/data/ki-durchsetzungsmonitor/index.json",
+    "methodologyPath": "/data/ki-durchsetzungsmonitor/methodology.json",
+    "atomPath": "/data/ki-durchsetzungsmonitor/feed.atom",
+    "rights": {
+      "sourceStatus": "mixed",
+      "usageInfo": {
+        "de": "Die Metadaten-Zusammenstellung steht unter CC BY 4.0. Für amtliche Originaltexte und Dokumente gelten die Hinweise der jeweiligen Primärquelle.",
+        "en": "The metadata compilation is licensed under CC BY 4.0. Official source texts and documents remain subject to the notices of their respective primary sources."
+      },
+      "creditText": {
+        "de": "i6eal-Zusammenstellung amtlich veröffentlichter KI-bezogener Durchsetzungsmaßnahmen mit Originalquellen.",
+        "en": "i6eal compilation of officially published AI-related enforcement actions with primary sources."
+      }
+    },
+    "sources": [
+      {
+        "name": "European Commission · DSA enforcement",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/dsa-enforcement",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "HmbBfDI · Aktuelles",
+        "url": "https://datenschutz-hamburg.de/service-information/aktuelles",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "BayLDA · Pressemitteilungen",
+        "url": "https://www.lda.bayern.de/de/pressemitteilungen.html",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "Bundeskartellamt · Digitale Wirtschaft",
+        "url": "https://www.bundeskartellamt.de/DE/DigitalWirtschaft/Digitalwirtschaft_node.html",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "Garante · Press room",
+        "url": "https://www.garanteprivacy.it/web/garante-privacy-en/press-room",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-durchsetzungsmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-durchsetzungsmonitor/actions.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Maßnahmen",
+          "en": "Actions"
+        }
+      },
+      {
+        "path": "/data/ki-durchsetzungsmonitor/events.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Registerhistorie",
+          "en": "Register history"
+        }
+      },
+      {
+        "path": "/data/ki-durchsetzungsmonitor/evidence.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Amtliche Belege",
+          "en": "Official evidence"
+        }
+      },
+      {
+        "path": "/data/ki-durchsetzungsmonitor/feed.atom",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-durchsetzungsmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  },
+  {
+    "id": "eu-ai-clinical-trial-lifecycle-monitor",
+    "toolKey": "kistudienmonitor",
+    "name": {
+      "de": "KI-Studienmonitor EU",
+      "en": "EU AI Studies Monitor"
+    },
+    "description": {
+      "de": "Amtliche CTIS-Verläufe klinischer Arzneimittelstudien mit exaktem KI-Textbeleg, getrennten Antrags-, Länderstatus-, Rekrutierungs-, Sicherheits- und Ergebnisereignissen.",
+      "en": "Official CTIS lifecycles of medicinal clinical trials with exact AI text evidence and separate application, country-status, recruitment, safety and results events."
+    },
+    "state": "baseline",
+    "cadence": "daily",
+    "observedSince": "2026-07-23",
+    "recordsPath": "studies",
+    "landingUrl": "https://i6eal.de/tools/ki-studienmonitor/",
+    "indexPath": "/data/ki-studienmonitor/index.json",
+    "methodologyPath": "/data/ki-studienmonitor/methodology.json",
+    "atomPath": "/data/ki-studienmonitor/feed.atom",
+    "rights": {
+      "sourceStatus": "source-specific",
+      "usageInfo": {
+        "de": "Öffentliche CTIS-Daten der Europäischen Arzneimittel-Agentur, von i6eal datensparsam transformiert. Für Ausgangsdaten und Originaldokumente gelten die Hinweise der EMA und der Quellplattform; eine pauschale datensatzspezifische CC-Lizenz wird nicht behauptet.",
+        "en": "Public CTIS data from the European Medicines Agency, transformed by i6eal with data minimisation. EMA and source-platform terms govern the underlying data and documents; no unqualified dataset-specific CC licence is asserted."
+      },
+      "creditText": {
+        "de": "i6eal-Auswertung des öffentlichen Clinical Trials Information System (CTIS) mit offengelegten Evidenz-, Zeit- und Datenschutzregeln.",
+        "en": "i6eal analysis of the public Clinical Trials Information System (CTIS) with disclosed evidence, time and privacy rules."
+      }
+    },
+    "sources": [
+      {
+        "name": "European Medicines Agency · CTIS public portal",
+        "url": "https://euclinicaltrials.eu/ctis-public/search",
+        "rightsStatus": "source-specific"
+      },
+      {
+        "name": "European Medicines Agency · CTIS overview",
+        "url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/clinical-trials-human-medicines/clinical-trials-information-system",
+        "rightsStatus": "source-specific"
+      }
+    ],
+    "distributions": [
+      {
+        "path": "/data/ki-studienmonitor/index.json",
+        "format": "application/json",
+        "label": {
+          "de": "Gesamtindex",
+          "en": "Full index"
+        }
+      },
+      {
+        "path": "/data/ki-studienmonitor/studies.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Studien",
+          "en": "Trials"
+        }
+      },
+      {
+        "path": "/data/ki-studienmonitor/evidence.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "KI-Textbelege",
+          "en": "AI text evidence"
+        }
+      },
+      {
+        "path": "/data/ki-studienmonitor/events.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Amtliche Ereignisse",
+          "en": "Official events"
+        }
+      },
+      {
+        "path": "/data/ki-studienmonitor/observations.csv",
+        "format": "text/csv",
+        "label": {
+          "de": "Beobachtungsänderungen",
+          "en": "Observation changes"
+        }
+      },
+      {
+        "path": "/data/ki-studienmonitor/feed.atom",
+        "format": "application/atom+xml",
+        "label": {
+          "de": "Änderungsfeed",
+          "en": "Change feed"
+        }
+      },
+      {
+        "path": "/data/ki-studienmonitor/methodology.json",
+        "format": "application/json",
+        "label": {
+          "de": "Methodik",
+          "en": "Methodology"
+        }
+      }
+    ]
+  }
+]

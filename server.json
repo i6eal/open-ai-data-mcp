@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "de.i6eal/open-ai-data",
+  "title": "i6eal Open AI Data MCP Server",
+  "description": "Read-only MCP server for 16 German & EU open AI datasets (procurement, budgets, DSA, enforcement).",
+  "version": "1.0.1",
+  "websiteUrl": "https://i6eal.de/en/tools/data/",
+  "icons": [
+    {
+      "src": "https://i6eal.de/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://i6eal.de/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/i6eal/open-ai-data-mcp",
+    "source": "github",
+    "id": "1474852892"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://i6eal.de/mcp"
+    }
+  ]
+}

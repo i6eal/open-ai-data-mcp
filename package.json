@@ -1,0 +1,34 @@
+{
+  "name": "i6eal-open-ai-data-mcp",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "Read-only Model Context Protocol (MCP) server for the 16 catalogued i6eal Open AI Data datasets covering Germany and the EU (Streamable HTTP + stdio).",
+  "license": "MIT",
+  "homepage": "https://i6eal.de/en/tools/data/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/i6eal/open-ai-data-mcp.git"
+  },
+  "bin": {
+    "i6eal-open-ai-data-mcp": "./src/stdio.mjs"
+  },
+  "scripts": {
+    "start": "node src/stdio.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "open-data",
+    "artificial-intelligence",
+    "germany",
+    "european-union",
+    "dsa",
+    "ai-act",
+    "dcat-ap",
+    "procurement"
+  ]
+}

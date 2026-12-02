@@ -1,5 +1,7 @@
 # i6eal Open AI Data MCP Server
 
+[![i6eal/open-ai-data-mcp MCP server](https://glama.ai/mcp/servers/i6eal/open-ai-data-mcp/badges/score.svg)](https://glama.ai/mcp/servers/i6eal/open-ai-data-mcp)
+[![i6eal Open AI Data MCP connector](https://glama.ai/mcp/connectors/de.i6eal/open-ai-data/badges/score.svg)](https://glama.ai/mcp/connectors/de.i6eal/open-ai-data)
 [![mcptry](https://mcptry.com/badge/de.i6eal/open-ai-data)](https://mcptry.com/servers/de.i6eal/open-ai-data)
 
 Stateless, read-only, zero-authentication [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server over all **16 catalogued datasets** of the **i6eal Open AI Data API** covering artificial intelligence in Germany and the European Union.
@@ -53,6 +55,13 @@ node src/stdio.mjs
   }
 }
 ```
+
+## Browse Tools & Test Online on Glama
+
+You can inspect `i6eal/open-ai-data-mcp` on [Glama MCP Servers](https://glama.ai/mcp/servers/i6eal/open-ai-data-mcp) (and its hosted remote endpoint on [Glama MCP Connectors](https://glama.ai/mcp/connectors/de.i6eal/open-ai-data)) before installing anything locally:
+
+- Browse all 10 read-only tools, resources, prompts, and check the server's quality score
+- Test the server live online in your browser using the [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Available Tools (10 strictly read-only tools)
 

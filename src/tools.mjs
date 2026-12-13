@@ -21,7 +21,7 @@ export const SERVER_INFO = Object.freeze({
 
 export const SERVER_INSTRUCTIONS = [
   'Read-only MCP server over the 16 catalogued i6eal Open AI Data datasets covering artificial intelligence in Germany and the European Union.',
-  'Epistemic rules you must preserve when quoting this data:',
+  'Epistemic rules you must preserve when quoting these records:',
   '1. Exact official identifiers only (TED/OCDS notice IDs, MaKI IDs, ECLI, EUCT, federal budget title numbers). Never infer links across datasets from shared names.',
   '2. Separate source coverage (when the official record happened) from observation period (since when i6eal has observed it) and always quote the data state date.',
   '3. Absence is stated, never inferred: not_publicly_linked means no public evidence was found, not that a link does not exist.',
